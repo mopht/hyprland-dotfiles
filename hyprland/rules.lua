@@ -23,6 +23,7 @@ hl.window_rule({
     },
     tag   = "+float",
 })
+hl.window_rule({ match = { class = "kitty"}, suppress_event = "maximize fullscreen"})
 hl.window_rule({ match = { class = "steam", title = "Friends List" }, tag = "+float" })
 hl.window_rule({ match = { class = "com-atlauncher-App", title = "ATLauncher Console" }, tag = "+float" })
 hl.window_rule({ match = { class = "PandoraLauncher", title = "Minecraft Game Output" }, tag = "+float" })
