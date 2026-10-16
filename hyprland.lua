@@ -1,8 +1,18 @@
+-- Hyprland config entry point (Lua).
+--
+-- Only three things happen here: package.path/scheme setup, merging the user
+-- variables, and loading the modules under hyprland/.
+--
+-- Colours  -> hypr/scheme/current.lua (generated)
+-- Params   -> hypr/variables.lua or caelestia/hypr-vars.lua
+-- Keys     -> hypr/hyprland/keybinds.lua
+-- Monitors -> caelestia/monitors/ or the hl.monitor call below
+
 local home   = os.getenv("HOME")
 local hypr   = home .. "/.config/hypr"
 package.path = package.path .. ";" .. home .. "/.config/caelestia/?.lua"
 
--- Create a file if it doesn't exist, optionally with initial content
+-- Create the file if it does not exist yet (optionally with initial content)
 local function maybe_create(file, content)
     local f = io.open(file)
 
@@ -18,7 +28,7 @@ local function maybe_create(file, content)
     end
 end
 
--- Copy src to dst, but only if dst doesn't already exist
+-- Copy src to dst, but only if dst does not exist yet
 local function maybe_copy(src, dst)
     local out = io.open(dst)
     if out then
@@ -37,10 +47,10 @@ local function maybe_copy(src, dst)
     input:close()
 end
 
--- Maybe set current colours to defaults
+-- Fall back to the default scheme when current.lua is missing
 maybe_copy(hypr .. "/scheme/default.lua", hypr .. "/scheme/current.lua")
 
--- User variables
+-- User variables: keys in hypr-vars.lua override the ones from variables.lua
 maybe_create(home .. "/.config/caelestia/hypr-vars.lua", "return {}\n")
 local overrides = require("hypr-vars")
 if type(overrides) == "table" then
@@ -50,7 +60,7 @@ if type(overrides) == "table" then
     end
 end
 
--- Default monitor conf
+-- Default monitor (per-monitor setup lives in ~/.config/caelestia/monitors/<output>/)
 hl.monitor({
     output   = "DP-1",
     mode     = "1920x1080@165.00Hz",
@@ -58,7 +68,7 @@ hl.monitor({
     scale    = 1,
 })
 
--- Configs
+-- Modules; keybinds comes last so it can override bindings of the other modules
 require("hyprland.env")
 require("hyprland.general")
 require("hyprland.input")
@@ -71,23 +81,5 @@ require("hyprland.rules")
 require("hyprland.gestures")
 require("hyprland.keybinds")
 
-hl.on("hyprland.start", function()
-    hl.exec_cmd("fcitx5")
-    hl.exec_cmd("sleep 1 && caelestia shell lock lock")
-end)
--- hl.unbind("SUPER + F")
-hl.unbind("SUPER + H")
-hl.unbind("SUPER + J")
-hl.unbind("SUPER + K")
-hl.unbind("SUPER + L")
-hl.unbind("SUPER + SHIFT + L")
-
-hl.bind("SUPER + SHIFT + L", hl.dsp.global("caelestia:lock"))
-hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("systemctl suspend"), { locked = true })
-
-for i = 1, 4 do
-    local arrowkey = { "H", "L", "K", "J" }
-    local focusdir = { "l", "r", "u", "d" }
-    hl.bind("SUPER + " .. arrowkey[i], hl.dsp.focus({ direction = focusdir[i] }),
-        { description = "Window: Focus " .. arrowkey[i] })
-end
+-- User overrides: ~/.config/caelestia/hypr-user.lua is loaded last and may override anything above
+require("hypr-user")

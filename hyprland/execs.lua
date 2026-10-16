@@ -1,35 +1,28 @@
-local vars = require("variables")
-local fn   = require("utils.functions")
+local fn = require("utils.functions")
 
+-- Startup commands
 hl.on("hyprland.start", function()
-    -- Keyring and auth
-    -- hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    -- hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+    -- input method
+    hl.exec_cmd("fcitx5")
 
-    -- Clipboard history
-    -- hl.exec_cmd("wl-paste --type text --watch cliphist store")
-    -- hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    -- lock right after login (give the shell a moment, otherwise the lock screen has no tray/notifications)
+    hl.exec_cmd("sleep 1 && caelestia shell lock lock")
 
-    -- Auto delete trash 30 days old
+    -- drop trash entries older than 30 days
     hl.exec_cmd("trash-empty 30")
 
-    -- Cursors
-    -- hl.exec_cmd("hyprctl setcursor " .. vars.cursorTheme .. " " .. vars.cursorSize)
-    -- hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme " .. vars.cursorTheme)
-    -- hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size " .. vars.cursorSize)
-
-    -- Location provider and night light
-    -- hl.exec_cmd("/usr/lib/geoclue-2.0/demos/agent")
-    -- hl.exec_cmd("sleep 1 && gammastep")
-
-    -- Forward bluetooth media commands to MPRIS
-    -- hl.exec_cmd("mpris-proxy")
-
-    -- Start shell
-    -- hl.exec_cmd("caelestia shell -d")
+    -- disabled by default, uncomment what you need
+    --   gnome-keyring  : gnome-keyring-daemon --start --components=secrets
+    --   polkit agent   : /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+    --   clipboard      : wl-paste --type text  --watch cliphist store
+    --                    wl-paste --type image --watch cliphist store
+    --   cursor theme   : hyprctl setcursor <cursorTheme> <cursorSize>
+    --                    gsettings set org.gnome.desktop.interface cursor-theme/cursor-size
+    --   geo + night light : /usr/lib/geoclue-2.0/demos/agent ; gammastep
+    --   bluetooth media keys : mpris-proxy
+    --   start shell    : caelestia shell -d
 end)
 
--- Resizer listeners
 local function apply_resizer_rules(win)
     local match_str = function(pattern, field, exact)
         return function(w)
@@ -56,12 +49,10 @@ local function apply_resizer_rules(win)
     }
     local pip_actions = fn.move_actions(win) or {}
 
-    -- Bitwarden
     fn.resizer(win, match_class("Bitwarden", true), 20, 54, float_center)                                                -- Native app
     fn.resizer(win, match_title("^Extension: %(Bitwarden Password Manager%) %- Bitwarden", false), 20, 54, float_center) -- Firefox
     fn.resizer(win, match_class("nngceckbapebfimnlniiiahkandclblb", true), 20, 54, float_center)                         -- Chromium
 
-    -- Picture in picture
     fn.resizer(win, match_title("Picture[- ]in[- ][Pp]icture", false), 0, 0, pip_actions)
 
     -- Tags, because window rules are unreliable
@@ -73,7 +64,6 @@ end
 hl.on("window.class", apply_resizer_rules)
 hl.on("window.title", apply_resizer_rules)
 hl.on("window.open", apply_resizer_rules)
-
 
 -- Tag shenanigans, there is no way to only detect when a window's tags change
 local lastTags = {}
@@ -100,56 +90,3 @@ end)
 hl.on("window.close", function(win)
     lastTags[win.stable_id] = nil
 end)
--- local vars = require("variables")
--- local fn   = require("hyprland.functions")
---
--- hl.on("hyprland.start", function()
---     -- Keyring and auth
---     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
---     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
---
---     -- Clipboard history
---     hl.exec_cmd("wl-paste --type text --watch cliphist store")
---     hl.exec_cmd("wl-paste --type image --watch cliphist store")
---
---     -- Auto delete trash 30 days old
---     hl.exec_cmd("trash-empty 30")
---
---     -- Cursors
---     hl.exec_cmd("hyprctl setcursor " .. vars.cursorTheme .. " " .. vars.cursorSize)
---     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme " .. vars.cursorTheme)
---     hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size " .. vars.cursorSize)
---
---     -- Location provider and night light
---     hl.exec_cmd("/usr/lib/geoclue-2.0/demos/agent")
---     hl.exec_cmd("sleep 1 && gammastep")
---
---     -- Forward bluetooth media commands to MPRIS
---     hl.exec_cmd("mpris-proxy")
---
---     -- Start shell
---     hl.exec_cmd("caelestia shell -d")
--- end)
---
--- -- Resizer listener
--- hl.on("window.title", function(win)
---     local d = {
---         hl.dsp.window.float({ action = "on", window = win }),
---         hl.dsp.window.center({ window = win }),
---     }
---     local pip = fn.move_actions(win) or {}
---
---     fn.resizer(win, "Bitwarden", 20, 54, d, true)
---     fn.resizer(win, "Picture[- ]in[- ][Pp]icture", 0, 0, pip, false)
--- end)
---
--- hl.on("window.open", function(win)
---     local d = {
---         hl.dsp.window.float({ action = "on", window = win }),
---         hl.dsp.window.center({ window = win }),
---     }
---     local pip = fn.move_actions(win) or {}
---
---     fn.resizer(win, "Bitwarden", 20, 54, d, true)
---     fn.resizer(win, "Picture[- ]in[- ][Pp]icture", 0, 0, pip, false)
--- end)

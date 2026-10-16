@@ -1,25 +1,21 @@
+-- All tunables used by the other modules; edit this file directly, or override
+-- individual keys in ~/.config/caelestia/hypr-vars.lua (that file wins).
+
 local scheme = require("scheme.current")
 
 return {
-    ------------------
-    ---- HYPRLAND ----
-    ------------------
-
-    -- Apps
     terminal                   = "kitty",
     browser                    = "zen-beta",
     editor                     = "neovide",
     fileExplorer               = "nautilus",
     audioSettings              = "pavucontrol",
 
-    -- Touchpad
     touchpadDisableTyping      = true,
     touchpadScrollFactor       = 0.3,
     gestureFingers             = 3,
     workspaceSwipeFingers      = 4,
     gestureFingersMore         = 4,
 
-    -- Blur
     blurEnabled                = true,
     blurSpecialWs              = false,
     blurPopups                 = true,
@@ -28,37 +24,28 @@ return {
     blurPasses                 = 2,
     blurXray                   = false,
 
-    -- Shadow
     shadowEnabled              = true,
     shadowRange                = 15,
     shadowRenderPower          = 4,
     shadowColour               = "rgba(" .. scheme.inversePrimary .. "10)",
 
-    -- Gaps
     workspaceGaps              = 20,
     windowGapsIn               = 5,
     windowGapsOut              = 10,
     singleWindowGapsOut        = 20,
 
-    -- Window styling
     windowOpacity              = 0.95,
     windowRounding             = 15,
     windowBorderSize           = 1,
     activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
 
-    -- Misc
     volumeStep                 = 2,
     volumeMax                  = 100,
     cursorTheme                = "Bibata-Modern-Classic",
     cursorSize                 = 24,
     sleepGestureCmd            = "systemctl suspend",
 
-    ------------------
-    ---- KEYBINDS ----
-    ------------------
-
-    -- Workspaces
     kbMoveWinToWs              = "SUPER + ALT",
     kbMoveWinToWsGroup         = "CTRL + SUPER + ALT",
     kbGoToWs                   = "SUPER",
@@ -66,40 +53,38 @@ return {
     kbNextWs                   = "CTRL + SUPER + Right",
     kbPrevWs                   = "CTRL + SUPER + Left",
 
-    -- Window Group
     kbWindowGroupCycleNext     = "ALT + TAB",
     kbWindowGroupCyclePrev     = "SHIFT + ALT + TAB",
     kbUngroup                  = "SUPER + U",
     kbToggleGroup              = "SUPER + Comma",
 
-    -- Window Action
     kbMoveWindow               = "SUPER + Z",
     kbResizeWindow             = "SUPER + X",
     kbWindowPip                = "SUPER + ALT + backslash",
-    kbPinWindow                = "SUPER + P",
+    kbPinWindow                = "SUPER + P", -- unused: SUPER + P is bound to the editor
     kbWindowFullscreen         = "SUPER + D",
     kbWindowBorderedFullscreen = "SUPER + F",
     kbToggleWindowFloating     = "SUPER + ALT + space",
     kbCloseWindow              = "SUPER + C",
 
-    -- Special workspaces toggles
+    kbScrollingMoveWin         = "SUPER + SHIFT",
+    kbToggleLayout             = "SUPER + Backslash",
+
     kbSpecialWs                = "SUPER + S",
     kbSystemMonitorWs          = "CTRL + SHIFT + Escape",
     kbMusicWs                  = "SUPER + M",
     kbCommunicationWs          = "SUPER + B",
     kbTodoWs                   = "SUPER + R",
 
-    -- Apps
     kbTerminal                 = "SUPER + Q",
     kbBrowser                  = "SUPER + W",
     kbEditor                   = "SUPER + P",
     kbFileExplorer             = "SUPER + E",
 
-    -- Misc
     kbSession                  = "CTRL + ALT + Delete",
     kbShowSidebar              = "SUPER + N",
     kbClearNotifs              = "CTRL + ALT + C",
-    kbShowPanels               = "SUPER + K",
-    kbLock                     = "SUPER + SHIFT + L",
+    kbShowPanels               = "SUPER + K", -- unused: SUPER + K is bound to focus up
+    kbLock                     = "SUPER + SHIFT + ALT + L",
     kbRestoreLock              = "SUPER + ALT + L",
 }

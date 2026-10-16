@@ -87,12 +87,10 @@ local function move_actions(win)
     end
 end
 
--- Toggle function
 local home       = os.getenv("HOME")
 local config_dir = os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")
-local json       = require("utils.json") -- rxi's peak library
+local json       = require("utils.json")
 
--- Default config
 local function default_config()
     return {
         communication = {
@@ -161,7 +159,6 @@ local function deep_match(actual, expected)
     end
 end
 
--- "if the client is running" etc function
 local function get_clients(clients, app_config, target_special)
     local matched_clients = {}
     if app_config and app_config.match then
@@ -189,7 +186,7 @@ local function get_clients(clients, app_config, target_special)
     return false, matched_clients
 end
 
-local function shell_join(argv) -- uhh praise danny for this
+local function shell_join(argv)
     local quoted = {}
     for i, arg in ipairs(argv) do
         quoted[i] = "'" .. tostring(arg):gsub("'", [['"'"']]) .. "'"
@@ -197,7 +194,6 @@ local function shell_join(argv) -- uhh praise danny for this
     return table.concat(quoted, " ")
 end
 
--- Merge user config with defaults
 local function load_toggle_config()
     local config = default_config()
 
@@ -260,7 +256,6 @@ local function toggle(special_workspace)
 
         local on_correct_ws = active_workspace and active_workspace.name == "special:" .. special_workspace
 
-        -- Focus workspace before apps
         if not on_correct_ws then
             hl.dispatch(hl.dsp.focus({ workspace = "special:" .. special_workspace }))
         end
@@ -270,7 +265,6 @@ local function toggle(special_workspace)
             place_apps(apps, special_workspace)
         end
 
-        -- Hide workspace if already active
         if on_correct_ws then
             hl.dispatch(hl.dsp.workspace.toggle_special(special_workspace))
         end
