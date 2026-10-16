@@ -53,7 +53,6 @@ defaults at your machine and reload:
 │   ├── rules.lua         # window / workspace / layer rules
 │   ├── gestures.lua      # touchpad gestures
 │   ├── execs.lua         # commands run on startup + window size listeners
-│   ├── functions.lua     # deprecated shim, can be deleted
 │   └── keybinds.lua      # all key bindings
 ├── scheme/
 │   ├── current.lua       # active colours (falls back to default.lua when missing)
@@ -94,14 +93,14 @@ Load order: `hyprland.lua` -> `hyprland/*.lua` (`keybinds` last, so later binds 
 | `SUPER + Q` | terminal (kitty) |
 | `SUPER + W` | browser (zen-beta) |
 | `SUPER + E` | file manager (nautilus) |
-| `SUPER + P` | editor (neovide) - see "Known issues" 1 |
+| `SUPER + P` | editor (neovide) - see "Notes" |
 | `CTRL + ALT + V` | volume (pavucontrol) |
 | `SUPER + V` / `SUPER + ALT + V` | clipboard / clipboard (delete mode) |
 | `SUPER + Period` | emoji picker |
 | `CTRL + SHIFT + ALT + V` | type out the first clipboard entry |
 | `CTRL + ALT + Delete` | session menu (caelestia session) |
 | `SUPER + N` | sidebar |
-| `SUPER + K` | ~~panels, caelestia:showall~~ (taken over by focus, see "Known issues" 2) |
+| `SUPER + K` | ~~panels, caelestia:showall~~ (given to focus up, see "Notes") |
 
 ### Windows
 
@@ -131,8 +130,9 @@ Load order: `hyprland.lua` -> `hyprland/*.lua` (`keybinds` last, so later binds 
 
 The HJKL binds send layout messages: `hl.dsp.layout("swapcol l")` / `hl.dsp.layout("swapcol r")`, and
 `hl.dsp.layout("consume_or_expel prev")` / `hl.dsp.layout("consume_or_expel next")`.
-The layout toggle uses `hl.config({ general = { layout = ... } })`; `hyprland/general.lua` starts on
-`scrolling` and the toggle is runtime only, so `hyprctl reload` puts you back on scrolling.
+The layout toggle uses `hl.config({ general = { layout = ... } })` and pops up a `notify-send` toast with
+the new layout name; `hyprland/general.lua` starts on `scrolling` and the toggle is runtime only, so
+`hyprctl reload` puts you back on scrolling.
 
 ### Workspaces
 
