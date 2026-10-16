@@ -6,9 +6,7 @@ with all tunables in `variables.lua`.
 
 Run `hyprctl reload` after editing.
 
-<!-- drop a screenshot in here:
 ![screenshot](assets/screenshot.png)
--->
 
 ## Requirements
 
