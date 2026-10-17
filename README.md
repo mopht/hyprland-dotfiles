@@ -1,5 +1,7 @@
 # hyprland-dotfiles
 
+**English** | [简体中文](README-CN.md)
+
 Personal Hyprland config ([caelestia](https://github.com/caelestia-dots/caelestia) style, written in Lua).
 `hyprland.lua` is the entry point; everything else is split into per-feature modules under `hyprland/`,
 with all tunables in `variables.lua`.
