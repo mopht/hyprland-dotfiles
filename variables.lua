@@ -34,7 +34,7 @@ return {
     windowGapsOut              = 10,
     singleWindowGapsOut        = 20,
 
-    windowOpacity              = 0.95,
+    windowOpacity              = 1,
     windowRounding             = 15,
     windowBorderSize           = 1,
     activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
