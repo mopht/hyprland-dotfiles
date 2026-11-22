@@ -20,9 +20,10 @@ return {
     blurSpecialWs              = false,
     blurPopups                 = true,
     blurInputMethods           = true,
-    blurSize                   = 8,
-    blurPasses                 = 2,
+    blurSize                   = 4,
+    blurPasses                 = 3,
     blurXray                   = false,
+    blurNoise                  = 0.02,
 
     shadowEnabled              = true,
     shadowRange                = 15,
@@ -35,7 +36,7 @@ return {
     singleWindowGapsOut        = 20,
 
     windowOpacity              = 1,
-    windowRounding             = 15,
+    windowRounding             = 14,
     windowBorderSize           = 1,
     activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",

@@ -3,6 +3,7 @@ local vars = require("variables")
 hl.config({
     decoration = {
         rounding = vars.windowRounding,
+        rounding_power = 3.0;
 
         blur = {
             enabled           = vars.blurEnabled,
@@ -14,6 +15,7 @@ hl.config({
             input_methods     = vars.blurInputMethods,
             size              = vars.blurSize,
             passes            = vars.blurPasses,
+            noise             = vars.blurNoise,
         },
 
         shadow = {
