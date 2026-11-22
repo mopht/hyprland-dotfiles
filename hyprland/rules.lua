@@ -7,13 +7,9 @@ hl.window_rule({ match = { float = true, xwayland = false }, center = true }) --
 hl.window_rule({
     name  = "swayimg",
     match = { class = "^swayimg$" },
-
     float  = true,
     center = true,
-
     no_blur   = true,
-    no_shadow = true,
-    no_anim   = true,
 })
 
 hl.window_rule({
