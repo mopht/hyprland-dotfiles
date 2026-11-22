@@ -5,6 +5,18 @@ hl.window_rule({ match = { fullscreen = false }, opacity = vars.windowOpacity ..
 hl.window_rule({ match = { float = true, xwayland = false }, center = true }) -- Center all floating windows (not xwayland cause popups)
 
 hl.window_rule({
+    name  = "swayimg",
+    match = { class = "^swayimg$" },
+
+    float  = true,
+    center = true,
+
+    no_blur   = true,
+    no_shadow = true,
+    no_anim   = true,
+})
+
+hl.window_rule({
     match = {
         class =
         "guifetch|yad|zenity|wev|org.gnome.FileRoller|file-roller|blueman-manager|com.github.GradienceTeam.Gradience|feh|imv|system-config-printer|org.quickshell",
