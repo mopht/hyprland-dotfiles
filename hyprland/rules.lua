@@ -12,6 +12,15 @@ hl.window_rule({
     no_blur   = true,
 })
 
+-- satty 截图标注：GTK app id 是 com.gabm.satty（StartupWMClass）
+hl.window_rule({
+    name   = "satty",
+    match  = { class = "^(com\\.gabm\\.satty|satty)$" },
+    float  = true,
+    size   = "(monitor_w*0.6) (monitor_h*0.7)",
+    center = true,
+})
+
 hl.window_rule({
     match = {
         class =
@@ -37,7 +46,7 @@ hl.window_rule({ match = { tag = "float" }, float = true })
 hl.window_rule({
     match = {
         class =
-        "foot|equibop|org.quickshell|imv|swappy|krita|gimp|inkscape|darktable|resolve|kdenlive|shotcut|blender|godot|(steam_app_(default|[0-9]+))|gamescope",
+        "foot|equibop|org.quickshell|imv|satty|com\\.gabm\\.satty|krita|gimp|inkscape|darktable|resolve|kdenlive|shotcut|blender|godot|(steam_app_(default|[0-9]+))|gamescope",
     },
     tag   = "+opaque_app",
 })

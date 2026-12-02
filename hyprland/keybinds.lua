@@ -143,9 +143,10 @@ hl.bind(vars.kbEditor, hl.dsp.exec_cmd(vars.editor))
 hl.bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.fileExplorer))
 hl.bind("CTRL + ALT + V", hl.dsp.exec_cmd(vars.audioSettings))
 
-hl.bind("Print", hl.dsp.exec_cmd("caelestia screenshot"), { locked = true })
-hl.bind("SUPER + SHIFT + S", hl.dsp.global("caelestia:screenshotFreeze"))
-hl.bind("SUPER + SHIFT + ALT + S", hl.dsp.global("caelestia:screenshot"))
+-- 截图：grim + slurp + satty（替代 caelestia 内置的 swappy 流程）
+hl.bind("Print", hl.dsp.exec_cmd("screenshot-full"), { locked = true })
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("screenshot-region"))
+hl.bind("SUPER + SHIFT + ALT + S", hl.dsp.exec_cmd("screenshot-region"))
 hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("caelestia record -s"))
 hl.bind("CTRL + ALT + R", hl.dsp.exec_cmd("caelestia record"))
 hl.bind("SUPER + SHIFT + ALT + R", hl.dsp.exec_cmd("caelestia record -r"))

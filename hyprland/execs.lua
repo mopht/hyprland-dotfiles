@@ -18,7 +18,7 @@ hl.on("hyprland.start", function()
     --                    wl-paste --type image --watch cliphist store
     --   cursor theme   : hyprctl setcursor <cursorTheme> <cursorSize>
     --                    gsettings set org.gnome.desktop.interface cursor-theme/cursor-size
-    --   geo + night light : /usr/lib/geoclue-2.0/demos/agent ; gammastep
+    --   geo + night light : /usr/lib/geoclue-2.0/demos/agent ; hyprsunset
     --   bluetooth media keys : mpris-proxy
     --   start shell    : caelestia shell -d
 end)
