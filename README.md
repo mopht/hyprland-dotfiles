@@ -16,7 +16,7 @@ Run `hyprctl reload` after editing.
 - [caelestia](https://github.com/caelestia-dots/caelestia) - the shell and its `caelestia` CLI back the
   launcher, sidebar, session menu, clipboard and emoji pickers, screenshots/recording, brightness,
   media keys and the special-workspace toggles
-- apps used by the keybinds: `kitty`, `zen-beta`, `neovide`, `nautilus`, `pavucontrol`
+- apps used by the keybinds: `kitty`, `zen-beta`, `neovide`, `luciole`, `pavucontrol`
 - helpers: `fuzzel`, `hyprpicker`, `cliphist`, `ydotool`, `wpctl` (wireplumber), `fcitx5`, `trash-empty`
 - visual bits: `JetBrains Mono NF` (groupbar), `Bibata-Modern-Classic` cursor, `QT_QPA_PLATFORMTHEME=qtengine`
 
