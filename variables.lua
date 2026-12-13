@@ -7,7 +7,7 @@ return {
     terminal                   = "kitty",
     browser                    = "zen-beta",
     editor                     = "neovide",
-    fileExplorer               = "nautilus",
+    fileExplorer               = "luciole",
     audioSettings              = "pavucontrol",
 
     touchpadDisableTyping      = true,
