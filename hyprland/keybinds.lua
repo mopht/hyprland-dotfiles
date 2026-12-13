@@ -11,6 +11,9 @@ hl.bind(vars.kbClearNotifs, hl.dsp.global("caelestia:clearNotifs"), { locked = t
 -- hl.bind(vars.kbShowPanels, hl.dsp.global("caelestia:showall"))
 hl.bind(vars.kbLock, hl.dsp.global("caelestia:lock"))
 
+hl.bind("SUPER + SHIFT + O", hl.dsp.exec_cmd("screenshot-ocr"))
+hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("screenrec-toggle region"))
+
 hl.bind(vars.kbRestoreLock, function()
     hl.dispatch(hl.dsp.exec_cmd("caelestia shell -d"))
     hl.dispatch(hl.dsp.global("caelestia:lock"))
