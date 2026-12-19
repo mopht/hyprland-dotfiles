@@ -31,8 +31,7 @@ git clone https://github.com/mopht/hyprland-dotfiles.git ~/.config/hypr
 
 1. `variables.lua` —— 应用、间隙、模糊、键位组合（也可以在 `~/.config/caelestia/hypr-vars.lua` 里覆盖单个键）
 2. `hyprland.lua` —— `hl.monitor`（输出名 / 模式 / 缩放）
-3. `hyprland/execs.lua` —— 开机要执行的命令
-4. `hyprctl reload`
+3. `hyprctl reload`
 
 ## 目录结构
 
@@ -48,9 +47,8 @@ git clone https://github.com/mopht/hyprland-dotfiles.git ~/.config/hypr
 │   ├── animations.lua    # 动画曲线与时长
 │   ├── decoration.lua    # 模糊 / 阴影 / 圆角
 │   ├── group.lua         # 窗口组（groupbar）配色
-│   ├── rules.lua         # 窗口 / 工作区 / 图层规则
+│   ├── rules.lua         # 窗口 / 工作区 / 图层规则 + 窗口尺寸监听
 │   ├── gestures.lua      # 触摸板手势
-│   ├── execs.lua         # 开机命令 + 窗口尺寸监听
 │   └── keybinds.lua      # 所有按键绑定
 ├── scheme/
 │   ├── current.lua       # 当前配色（缺失时回退到 default.lua）
@@ -75,7 +73,6 @@ git clone https://github.com/mopht/hyprland-dotfiles.git ~/.config/hypr
 | 按键组合 | `variables.lua` 里的 `kb*` 项 |
 | 动画 | `hyprland/animations.lua` |
 | 显示器分辨率 / 刷新率 | `hyprland.lua` 里的 `hl.monitor` |
-| 开机启动项 | `hyprland/execs.lua` |
 | 窗口规则（浮动、特殊工作区、圆角…） | `hyprland/rules.lua` |
 | 配色 | `scheme/current.lua` |
 

@@ -35,8 +35,7 @@ defaults at your machine and reload:
 1. `variables.lua` - apps, gaps, blur, keybind combos (or override individual keys in
    `~/.config/caelestia/hypr-vars.lua`)
 2. `hyprland.lua` - the `hl.monitor` block (output name / mode / scale)
-3. `hyprland/execs.lua` - the commands you want at startup
-4. `hyprctl reload`
+3. `hyprctl reload`
 
 ## Layout
 
@@ -52,9 +51,8 @@ defaults at your machine and reload:
 │   ├── animations.lua    # animation curves and speeds
 │   ├── decoration.lua    # blur / shadow / rounding
 │   ├── group.lua         # window group (groupbar) colours
-│   ├── rules.lua         # window / workspace / layer rules
+│   ├── rules.lua         # window / workspace / layer rules + window size listeners
 │   ├── gestures.lua      # touchpad gestures
-│   ├── execs.lua         # commands run on startup + window size listeners
 │   └── keybinds.lua      # all key bindings
 ├── scheme/
 │   ├── current.lua       # active colours (falls back to default.lua when missing)
@@ -79,7 +77,6 @@ defaults at your machine and reload:
 | keybind combos | the `kb*` entries in `variables.lua` |
 | animations | `hyprland/animations.lua` |
 | monitor resolution / refresh rate | `hl.monitor` in `hyprland.lua` |
-| startup commands | `hyprland/execs.lua` |
 | window rules (floating, special workspaces, rounding ...) | `hyprland/rules.lua` |
 | colours | `scheme/current.lua` |
 
